@@ -3,7 +3,9 @@ import { Produto } from "@/types/produtos";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Image, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
-import { FormObjeto } from "../components/FormObjeto";
+import FormObjeto from "../components/FormObjeto";
+
+
 
 const FILTROS = ["Todos", "Aguardando dono", "Devolvidos"]
 

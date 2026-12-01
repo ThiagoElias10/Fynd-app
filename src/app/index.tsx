@@ -87,7 +87,7 @@ export default function Produtos() {
             <View style={s.busca}>
               <TextInput
                 style={s.buscaInput}
-                placeholder="Buscar por nome ou local ..."
+                placeholder="Buscar por nome"
                 placeholderTextColor="#6b6880"
                 value={busca}
                 onChangeText={setBusca}

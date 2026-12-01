@@ -1,12 +1,12 @@
 import type { Produto } from "../types/produtos";
 
-const APi_URL = "https://nswmd7fm-8080.brs.devtunnels.ms";
+const APi_URL = "https://slmxbp9p-8080.brs.devtunnels.ms";
 
 export async function buscaProdutos() {
     try {
         const resposta = await fetch(`${APi_URL}/api/produtos`);
         if (!resposta.ok) throw new Error("Erro ao buscar Objeto.");
-        return await resposta.json();
+        return await resposta.json();   
     } catch (erro) {
         console.log("Erro na API (produtos):", erro);
         throw erro;
