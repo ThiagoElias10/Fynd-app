@@ -18,6 +18,7 @@ export default function Produtos() {
   const { data: stats } = useQuery({ queryKey: ["stats"], queryFn: buscaStats, refetchInterval: 5 * 60 * 1000, });
   const { width } = useWindowDimensions();
   const larguraCard = (width - 32 - 12) / 2;
+  const [selecionado, setSelecionado] = useState<Produto | null>(null);
 
   async function carregandoProduto() {
     try {

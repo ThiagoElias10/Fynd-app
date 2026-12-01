@@ -7,7 +7,7 @@ export interface Produto {
     descricao?: string;
     categoria?: string;
     imagemUrl: string;
-    local: string;
+    encontradoEm: string;
     status?: "AGUARDANDO_DONO" | "DEVOLVIDO";
     dataEncontrado?: string;
 }
@@ -17,7 +17,7 @@ export interface ProdutoResponse {
     descricao: string;
     quantidade: string;
     categoria: string;
-    local: string;
+    encontradoEm: string;
     status: StatusObjeto;
     dataEncontrado: string;
     imagemUrl: string;

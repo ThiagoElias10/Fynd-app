@@ -97,7 +97,7 @@ export default function Painel() {
 
         const bateBusca =
             (p.nome ?? "").toLowerCase().includes(termo) ||
-            (p.local ?? "").toLowerCase().includes(termo);
+            (p.encontradoEm ?? "").toLowerCase().includes(termo);
 
         const bateFiltro =
             filtro === "Todos" ||
@@ -196,7 +196,7 @@ export default function Painel() {
                                 <Text style={s.data}>{formatarData(item.dataEncontrado)}</Text>
 
                                 <Text style={s.local} numberOfLines={2}>
-                                    {item.local ?? ""}
+                                    {item.encontradoEm ?? ""}  
                                 </Text>
 
                                 <View style={s.acoes}>

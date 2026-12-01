@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import type { ProdutoResponse } from "../types/produtos";
 
-const CATEGORIAS = ["todos", "eletronicos","documentos","roupas","acessórios","chaves","bolsas e mochilas","outros",];
+const CATEGORIAS = ["Eletrônicos", "Documentos", "Roupas", "Acessórios", "Chaves", "Bolsas e mochilas", "Outros"];
 
 type Props = {
   visivel: boolean;
@@ -28,6 +28,9 @@ export default function FormObjeto({ visivel, onFechar, onSalvar, salvando }: Pr
   const [descricao, setDescricao] = useState("");
   const [imagemUrl, setImagemUrl] = useState("");
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [categorias, setCategorias] = useState(CATEGORIAS);
+  const [novaAberta, setNovaAberta] = useState(false);
+  const [novaCategoria, setNovaCategoria] = useState("");
 
   function limpar() {
     setNome("");
@@ -37,9 +40,12 @@ export default function FormObjeto({ visivel, onFechar, onSalvar, salvando }: Pr
     setDescricao("");
     setImagemUrl("");
     setErros({});
+    setNovaAberta(false);
+    setNovaCategoria("");
   }
 
   function fechar() {
+    if (salvando) return;
     limpar();
     onFechar();
   }
@@ -59,13 +65,13 @@ export default function FormObjeto({ visivel, onFechar, onSalvar, salvando }: Pr
       descricao: descricao.trim(),
       quantidade: "1",
       categoria,
-      local: local.trim(),
+      encontradoEm: local.trim(),
       status: "AGUARDANDO_DONO",
-      dataEncontrado: iso as string,
+      dataEncontrado: "2026-11-28",
       imagemUrl: imagemUrl.trim(),
     });
     limpar();
-  }
+  } 
 
   return (
     <Modal visible={visivel} transparent animationType="slide" onRequestClose={fechar}>
@@ -119,10 +125,10 @@ export default function FormObjeto({ visivel, onFechar, onSalvar, salvando }: Pr
             />
             {erros.local ? <Text style={s.erro}>{erros.local}</Text> : null }
 
-            <Text style={s.rotulo}>URL da imagem </Text>
+            <Text style={s.rotulo}>importar imagem </Text>
             <TextInput
                 style={s.input}
-                placeholder="https://...."
+                placeholder="Adicione a url da imagem"
                 placeholderTextColor="#6b6880"
                 value={imagemUrl}
                 onChangeText={setImagemUrl}
@@ -145,15 +151,21 @@ export default function FormObjeto({ visivel, onFechar, onSalvar, salvando }: Pr
                 value={descricao}
                 onChangeText={setDescricao}
                 multiline
-
             />
           </ScrollView>
-        </View>
-      </View>
-    </Modal>
-  );
+           <View style={s.botoes}>
+                <Pressable style={s.botaoCancelar} onPress={fechar}>
+                  <Text style={s.botaoCancelarTexto}>Cancelar</Text>
+                    </Pressable>
+                        <Pressable style={s.botaoSalvar} onPress={salvar} disabled={salvando}>
+                            <Text style={s.botaoSalvarTexto}>{salvando ? "Salvando..." : "Salvar"}</Text>
+                        </Pressable>
+                     </View>
+                 </View>
+             </View>
+         </Modal>
+ );
 }
-
 const s = StyleSheet.create({
     fundo: {
         flex: 1,
@@ -168,43 +180,106 @@ const s = StyleSheet.create({
         maxHeight: "90%",
     },
     topo: {
-
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "flex-start",
+        marginBottom: 16
     },
     eyebrow: {
-
+        color: "#a855f7",
+        fontSize: 13,
+        letterSpacing: 2,
+        fontFamily: "Inter_600SemiBold",
     },
     titulo: {
-
+        color: "#fff",
+        fontSize: 13,
+        fontFamily: "Inter_800ExtraBold",
+        marginBottom: 2,
     },
     fechar: {
-        
+        color: "#c9c6da",
+        fontSize: 12,
+        fontFamily: "Inter_600SemiBold",
+        marginTop: 14,
+        marginBottom: 6,
     },
     rotulo: {
-
+        color: "#c9c6da",
+        fontSize: 16,
     },
     input: {
-
+        backgroundColor: "#0b0813",
+        borderColor: "#241f33",
+        borderWidth: 1,
+        borderRadius: 10,
+        color: "#fff",
+        fontSize: 14,
+        fontFamily: "Inter_400Regular",
+        paddingHorizontal: 12,
+        paddingVertical: 12
     },
     erro: {
-
+        color: "#f87171",
+        fontSize: 12,
+        marginBottom: 4,
     },
     chips: {
-
-    },
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 8,
+    },  
     chip: {
-
+        paddingHorizontal: 12,
+        paddingVertical: 7,
+        borderRadius: 99,
+        backgroundColor: "#0b0813",
+        borderColor: "#262136",
+        borderWidth: 1,
     },
     chipAtivo: {
-
+        backgroundColor: "#7c3aed",
+        borderColor: "#7c3aed",
     },
     chipTexto: {
-
+        color: "#9C94AE",
+        fontSize: 12,
+        fontFamily: "Inter_400Regular",
     },
     chipTextoAtivo: {
-
+        color: "#fff",
+        fontFamily: "Inter_600SemiBold",
     },
     multilinha: {
+        minHeight: 80,
+        textAlignVertical: "top",
+    }, 
+    botoes: {
+        flexDirection: "row",
+        gap: 10,
+        marginTop: 16
+    },
+    botaoCancelar: {
+        flex: 1,
+        alignItems: "center",
+        borderRadius: 12,
+        backgroundColor: "#1b1729",
+        paddingVertical: 14
+    },
+    botaoCancelarTexto: {
+        color: "#fff",
+        fontFamily : "Inter_600SemiBold",
 
     },
-
+    botaoSalvar: {
+        flex: 1,
+        alignItems: "center",
+        borderRadius: 12,
+        backgroundColor: "#7c3aed",
+        paddingVertical: 14
+    },
+    botaoSalvarTexto : {
+        color: "#fff",
+        fontFamily : "Inter_600SemiBold",
+    }
 });
