@@ -42,7 +42,7 @@ export default function Produtos() {
     const termo = busca.toLowerCase();
     const bateBusca =
       (p.nome ?? "").toLowerCase().includes(termo) ||
-      (p.local ?? "").toLowerCase().includes(termo);
+      (p.encontradoEm ?? "").toLowerCase().includes(termo);
     const bateCategoria = categoria == "Todas" || p.categoria === categoria;
 
     return bateBusca && bateCategoria
@@ -155,7 +155,7 @@ export default function Produtos() {
                 {item.nome}
               </Text>
               <Text style={s.local} numberOfLines={1}>
-                {item.local ?? ""}
+                {item.encontradoEm ?? ""}
               </Text>
             </View>
           </View>
