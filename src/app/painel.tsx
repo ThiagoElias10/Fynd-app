@@ -5,6 +5,7 @@ import { Href, Redirect, router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Image, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import FormObjeto from "../components/FormObjeto";
+import PossiveisDonos from "../components/PossiveisDonos";
 import { useAuth } from "../content/AuthContent";
 
 const FILTROS = ["Todos", "Aguardando dono", "Devolvidos"]
@@ -55,6 +56,7 @@ export default function Painel() {
     const [busca, setBusca] = useState("");
     const [filtro, setFiltro] = useState("Todos");
     const [formAberto, setFormAberto] = useState(false);
+    const [donosAberto, setDonosAberto] = useState<Produto | null>(null);
 
     const { isAdmin, sair } = useAuth();
 
@@ -247,6 +249,15 @@ export default function Painel() {
                                 </View>
 
                                 <Pressable
+                                    style={s.botaoDonos}
+                                    onPress={() => setDonosAberto(item)}
+                                >
+                                    <Text style={s.botaoDonosTexto}>
+                                        Possíveis donos ({(item.possiveisDonos ?? []).length})
+                                    </Text>
+                                </Pressable>
+
+                                <Pressable
                                     style={s.botaoStatus}
                                     disabled={alterarStatus.isPending}
                                     onPress={() => alterarStatus.mutate(item)}
@@ -266,6 +277,11 @@ export default function Painel() {
                 onFechar={() => setFormAberto(false)}
                 onSalvar={(dados) => cadastrar.mutate(dados)}
                 salvando={cadastrar.isPending}
+            />
+
+            <PossiveisDonos
+                item={donosAberto}
+                onFechar={() => setDonosAberto(null)}
             />
 
         </View>
@@ -468,6 +484,19 @@ const s = StyleSheet.create({
     },
     botaoStatusTexto: {
         color: "#fff",
+        fontSize: 12,
+        fontFamily: "Inter_600SemiBold",
+    },
+    botaoDonos: {
+        alignItems: "center",
+        borderRadius: 999,
+        backgroundColor: "#1d1432",
+        borderColor: "#7c3aed",
+        borderWidth: 1,
+        paddingVertical: 11,
+    },
+    botaoDonosTexto: {
+        color: "#c4b5fd",
         fontSize: 12,
         fontFamily: "Inter_600SemiBold",
     },

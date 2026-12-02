@@ -4,18 +4,9 @@ import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Image, Platform, Pressable, RefreshControl, StyleSheet, Text, TextInput, useWindowDimensions, View, } from "react-native";
 import DetalheObjeto from "../components/DetalheObjeto";
-import { buscaProdutos, buscaStats } from "../service/api";
+import { buscaProdutos, buscaStats, criaSolicitacao } from "../service/api";
 
-const CATEGORIAS = [
-  "Todas",
-  "eletrônicos",
-  "documentos",
-  "roupas",
-  "acessórios",
-  "chaves",
-  "bolsas e mochilas",
-  "outros",
-];
+const CATEGORIAS = ["Todas","eletrônicos","documentos","roupas","acessórios","chaves","bolsas e mochilas","outros",];
 
 export default function Produtos() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
@@ -24,6 +15,7 @@ export default function Produtos() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [atualizando, setAtualizando] = useState(false);
+  const [enviandoSolicitacao, setEnviandoSolicitacao] = useState(false);
 
   const { data: stats } = useQuery({
     queryKey: ["stats"],
@@ -109,7 +101,7 @@ export default function Produtos() {
               Talvez esteja aqui.
             </Text>
             <Text style={s.heroSub}>
-              Itens encontrados no campus ficam guardados aqui. Ache o seu,
+              Itens encontrados ficam guardados aqui. Ache o seu,
               confirme que é dono e combine a retirada.
             </Text>
 
@@ -198,12 +190,30 @@ export default function Produtos() {
       <DetalheObjeto
         item={selecionado}
         onFechar={() => setSelecionado(null)}
-        onEnviar={() => {
-          setSelecionado(null);
-          if (Platform.OS === "web") {
-            window.alert("Solicitação enviada! A secretaria entrará em contato.");
-          } else {
-            Alert.alert("Solicitação enviada", "A secretaria entrará em contato.");
+        enviando={enviandoSolicitacao}
+        onEnviar={async (dados) => {
+          if (!selecionado) return;
+          setEnviandoSolicitacao(true);
+          try {
+            await criaSolicitacao(selecionado.id, {
+              nome: dados.nome,
+              contato: dados.contato,
+              descricao: dados.detalhe,
+            });
+            setSelecionado(null);
+            if (Platform.OS === "web") {
+              window.alert("Solicitação enviada! A secretaria entrará em contato.");
+            } else {
+              Alert.alert("Solicitação enviada", "A secretaria entrará em contato.");
+            }
+          } catch {
+            if (Platform.OS === "web") {
+              window.alert("Não foi possível enviar sua solicitação. Tente novamente.");
+            } else {
+              Alert.alert("Erro", "Não foi possível enviar sua solicitação. Tente novamente.");
+            }
+          } finally {
+            setEnviandoSolicitacao(false);
           }
         }}
       />

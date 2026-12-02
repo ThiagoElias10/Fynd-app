@@ -68,5 +68,35 @@ export async function deletaProduto(id: number) {
     }
 }
 
+export async function criaSolicitacao(
+    produtoId: number,
+    dados: { nome: string; contato: string; descricao: string }
+) {
+    try {
+        const resposta = await fetch(`${APi_URL}/api/produtos/${produtoId}/solicitacoes`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(dados),
+        });
+        if (!resposta.ok) throw new Error("Erro ao enviar solicitação.");
+        const texto = await resposta.text();
+        return texto ? JSON.parse(texto) : null;
+    } catch (erro) {
+        console.log("Erro na API (solicitação):", erro);
+        throw erro;
+    }
+}
+
+export async function buscaSolicitacoes(produtoId: number) {
+    try {
+        const resposta = await fetch(`${APi_URL}/api/produtos/${produtoId}/solicitacoes`);
+        if (!resposta.ok) throw new Error("Erro ao buscar possíveis donos.");
+        return await resposta.json();
+    } catch (erro) {
+        console.log("Erro na API (possíveis donos):", erro);
+        throw erro;
+    }
+}
+
 export { APi_URL };
 
