@@ -67,7 +67,7 @@ export default function FormObjeto({ visivel, onFechar, onSalvar, salvando }: Pr
       categoria,
       encontradoEm: local.trim(),
       status: "AGUARDANDO_DONO",
-      dataEncontrado: "2026-11-28",
+      dataEncontrado: iso as string,
       imagemUrl: imagemUrl.trim(),
     });
     limpar();

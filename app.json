@@ -8,9 +8,11 @@
     "scheme": "fynd",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.thiago.fynd"
     },
     "android": {
+      "package": "com.thiago.fynd",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -39,6 +41,23 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "203dd160-b13e-42f0-94aa-20a1486c1983"
+      }
+    },
+    "owner": "thigasjunior10s-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/203dd160-b13e-42f0-94aa-20a1486c1983"
     }
   }
 }

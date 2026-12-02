@@ -1,6 +1,6 @@
 import type { Produto } from "../types/produtos";
 
-const APi_URL = "https://slmxbp9p-8080.brs.devtunnels.ms";
+const APi_URL = "https://fynd-back-end.onrender.com";
 
 export async function buscaProdutos() {
     try {

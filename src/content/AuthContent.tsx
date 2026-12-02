@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 const ADMIN_EMAIL = "admin@fynd.com";
-const ADMIN_SENHA = "admin123";
+const ADMIN_SENHA = "admin2026"; 
 
 type AuthContentType = {
     isAdmin: boolean;

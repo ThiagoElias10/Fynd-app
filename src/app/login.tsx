@@ -10,7 +10,7 @@ export default function Login () {
     const [erro, setErro] = useState("");
 
     function fazerLogin () {
-        if(!email.trim() || senha) {
+        if(!email.trim() || !senha) {
             setErro("Preencha e-mail e senha.");
             return;
         }
@@ -70,36 +70,78 @@ export default function Login () {
 
 const s = StyleSheet.create({
     container: {
-
+        backgroundColor: "#1e1b2e",
+        flex: 1,
+        padding: 20,
+        justifyContent: "center",
     },
-     logo: {
-
+     logo: {  
+         width: 120,
+         height: 40,
+         marginBottom: 10,
      },
      eyebrow : {
-
+        color: "#a78bfa",
+        fontSize: 12,
+        letterSpacing: 2,
+        fontFamily: "Inter_600SemiBold",
      },
       titulo: {
-
+        color: "#fff",
+        fontSize: 24,
+        fontFamily: "Inter_800ExtraBold",
+        marginBottom: 20,
       },
       rotulo: {
-
+        color: "#e2e8f0",
+        fontSize: 12,
+        fontFamily: "Inter_600SemiBold",
       },
        input: {
-
+        height: 50,
+        backgroundColor: "#14111f",
+        borderColor: "#2e2842",
+        borderWidth: 1.5,
+        borderRadius: 12,
+        paddingHorizontal: 16,
+        color: "#ffffff", 
+        fontSize: 15,
+        fontFamily: "Inter_400Regular",
+        marginBottom: 16,
      },
       erro: {
-
-      },
+        color: "#f87171", 
+        fontSize: 12,
+        fontFamily: "Inter_400Regular",
+        marginTop: -10,
+        marginBottom: 14,
+      },  
       botao : {
-
+        marginTop: 12,
+        height: 52,
+        backgroundColor: "#7c3aed",
+        borderRadius: 12,
+        flexDirection: "row", 
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 8,
       },
-      botaoTexto: {
-
+      botaoTexto: { 
+        color: "#fff",
+        fontSize: 16,
+        fontFamily: "Inter_600SemiBold",
       },
        visitante: {
+          marginTop: 20,             
+          backgroundColor: "#7c3aed",
+          padding: 12,
 
+          borderRadius: 10,          
+          alignItems: "center",       
        },
         visitanteTexto: {
-            
+          color: "#fff",
+          fontSize: 15,
+          fontFamily: "Inter_600SemiBold",
         }
 })

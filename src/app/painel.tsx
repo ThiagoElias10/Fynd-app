@@ -1,12 +1,11 @@
 import { atualizaProduto, buscaProdutos, criaProduto, deletaProduto } from "@/service/api";
 import { Produto } from "@/types/produtos";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Redirect, router } from "expo-router";
+import { Href, Redirect, router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Image, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import FormObjeto from "../components/FormObjeto";
 import { useAuth } from "../content/AuthContent";
-
 
 const FILTROS = ["Todos", "Aguardando dono", "Devolvidos"]
 
@@ -117,7 +116,7 @@ export default function Painel() {
 
     })
 
-    if (!isAdmin) return <Redirect href="/login" />;
+    if (!isAdmin) return <Redirect href={"/login" as Href} />;
 
     return (
 
@@ -232,7 +231,7 @@ export default function Painel() {
 
                                 <View style={s.acoes}>
                                     <Pressable style={s.botaoEditar}>
-                                        <Text style={s.botaoEditarTexto}>Editar</Text>
+                                        <Text style={s.botaoEditarTexto}></Text>
                                     </Pressable>
 
                                     <Pressable
@@ -450,11 +449,11 @@ const s = StyleSheet.create({
         fontFamily: "Inter_600SemiBold",
     },
     botaoDeletar: {
-        flex: 1,
-        alignItems: "center",
+        flex: 2300,
+        alignItems: "center",   
         borderRadius: 999,
         backgroundColor: "#c05151",
-        paddingVertical: 10,
+        paddingVertical: 11,
     },
     botaoDeletarTexto: {
         color: "#fff",
