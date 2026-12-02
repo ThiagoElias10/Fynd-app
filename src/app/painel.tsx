@@ -1,10 +1,11 @@
 import { atualizaProduto, buscaProdutos, criaProduto, deletaProduto } from "@/service/api";
 import { Produto } from "@/types/produtos";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Redirect, router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Image, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import FormObjeto from "../components/FormObjeto";
-
+import { useAuth } from "../content/AuthContent";
 
 
 const FILTROS = ["Todos", "Aguardando dono", "Devolvidos"]
@@ -36,6 +37,8 @@ function confirmar(titulo: string, mensagem: string, aoConfirmar: () => void) {
     ]);
 
 }
+
+
 function avisar(titulo: string, mensagem: string) {
 
     if (Platform.OS === "web") {
@@ -46,11 +49,15 @@ function avisar(titulo: string, mensagem: string) {
     Alert.alert(titulo, mensagem);
 
 }
+
+
 export default function Painel() {
 
     const [busca, setBusca] = useState("");
     const [filtro, setFiltro] = useState("Todos");
     const [formAberto, setFormAberto] = useState(false);
+
+    const { isAdmin, sair } = useAuth();
 
     const { width } = useWindowDimensions();
     const larguraCard = (width - 32 - 12) / 2;
@@ -65,11 +72,12 @@ export default function Painel() {
     const cadastrar = useMutation({
         mutationFn: criaProduto,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["produtos"]});
+            queryClient.invalidateQueries({ queryKey: ["produtos"] });
             setFormAberto(false);
         },
-        onError: () => avisar("Erro", "Não foi possivel Cadastrar o objeto"),
+        onError: () => avisar("Erro", "Não foi possível cadastrar o objeto."),
     });
+
     const deletar = useMutation({
         mutationFn: deletaProduto,
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ["produtos"] }),
@@ -93,6 +101,7 @@ export default function Painel() {
     const aguardando = total - devolvidos;
 
     const filtrados = produtos.filter((p) => {
+
         const termo = busca.toLowerCase();
 
         const bateBusca =
@@ -107,6 +116,8 @@ export default function Painel() {
         return bateBusca && bateFiltro;
 
     })
+
+    if (!isAdmin) return <Redirect href="/login" />;
 
     return (
 
@@ -128,13 +139,27 @@ export default function Painel() {
                             style={s.logo}
                             resizeMode="contain"
                         />
+
+                        <Pressable
+                            onPress={() => {
+                                sair();
+                                router.replace("/");
+                            }}
+                        >
+                            <Text style={s.sair}>Sair</Text>
+                        </Pressable>
+
                         <Text style={s.eyebrow}>PAINEL</Text>
+
                         <Text style={s.titulo}>Objetos cadastrados</Text>
-                        <Text style={s.resumo}> {total} no total · {aguardando} aguardando · {devolvidos} devolvido{devolvidos === 1 ? "" : "s"}
+
+                        <Text style={s.resumo}>
+                            {total} no total · {aguardando} aguardando · {devolvidos} devolvido{devolvidos === 1 ? "" : "s"}
                         </Text>
-                       <Pressable style={s.botaoCadastrar} onPress={() => setFormAberto(true)}>
-                          <Text style={s.botaoCadastrarTexto}>  Cadastrar objeto</Text>
-                       </Pressable>
+
+                        <Pressable style={s.botaoCadastrar} onPress={() => setFormAberto(true)}>
+                            <Text style={s.botaoCadastrarTexto}>+  Cadastrar objeto</Text>
+                        </Pressable>
 
                         <TextInput
                             style={s.filtrar}
@@ -155,11 +180,12 @@ export default function Painel() {
                                     >
                                         <Text style={[s.chipTexto, ativo && s.chipTextoAtivo]}>{f}</Text>
                                     </Pressable>
-
                                 );
                             })}
                         </View>
+
                         {isError ? <Text style={s.erro}>Não foi possível carregar os objetos.</Text> : null}
+
                     </View>
                 }
                 ListEmptyComponent={() =>
@@ -170,15 +196,20 @@ export default function Painel() {
                     )
                 }
                 renderItem={({ item }) => {
+
                     const devolvido = item.status === "DEVOLVIDO";
+
                     return (
                         <View style={[s.card, { width: larguraCard }]}>
+
                             {item.imagemUrl ? (
                                 <Image source={{ uri: item.imagemUrl }} style={s.img} />
                             ) : (
                                 <View style={[s.img, s.semImg]} />
                             )}
+
                             <View style={s.info}>
+
                                 <View style={[s.badge, devolvido && s.badgeDevolvido]}>
                                     <Text style={[s.badgeTexto, devolvido && s.badgeTextoDevolvido]}>
                                         {devolvido ? "Devolvido" : "Aguardando dono"}
@@ -196,11 +227,10 @@ export default function Painel() {
                                 <Text style={s.data}>{formatarData(item.dataEncontrado)}</Text>
 
                                 <Text style={s.local} numberOfLines={2}>
-                                    {item.encontradoEm ?? ""}  
+                                    {item.encontradoEm ?? ""}
                                 </Text>
 
                                 <View style={s.acoes}>
-
                                     <Pressable style={s.botaoEditar}>
                                         <Text style={s.botaoEditarTexto}>Editar</Text>
                                     </Pressable>
@@ -211,11 +241,12 @@ export default function Painel() {
                                         onPress={() =>
                                             confirmar("Deletar objeto", `Deseja deletar "${item.nome}"?`, () => deletar.mutate(item.id))
                                         }
-                                    >   
+                                    >
                                         <Text style={s.botaoDeletarTexto}>Deletar</Text>
                                     </Pressable>
-                                </View> 
-                                        
+
+                                </View>
+
                                 <Pressable
                                     style={s.botaoStatus}
                                     disabled={alterarStatus.isPending}
@@ -223,11 +254,13 @@ export default function Painel() {
                                 >
                                     <Text style={s.botaoStatusTexto}>Alterar status</Text>
                                 </Pressable>
+
                             </View>
+
                         </View>
                     );
                 }}
-                  />
+            />
 
             <FormObjeto
                 visivel={formAberto}
@@ -235,28 +268,35 @@ export default function Painel() {
                 onSalvar={(dados) => cadastrar.mutate(dados)}
                 salvando={cadastrar.isPending}
             />
+
         </View>
     );
 }
 
+
 const s = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#0b0813"
+        backgroundColor: "#0b0813",
     },
     logo: {
         width: 120,
         height: 40,
-        marginBottom: 16,
+        marginBottom: 8,
+    },
+    sair: {
+        color: "#a855f7",
+        fontSize: 13,
+        fontFamily: "Inter_600SemiBold",
+        marginBottom: 8,
     },
     eyebrow: {
-        color: "#281b66",
+        color: "#9a96ad",
         fontSize: 11,
         letterSpacing: 2,
         fontFamily: "Inter_600SemiBold",
         marginTop: 8,
         marginBottom: 8,
-
     },
     titulo: {
         color: "#fff",
@@ -265,7 +305,7 @@ const s = StyleSheet.create({
         fontFamily: "Inter_800ExtraBold",
     },
     resumo: {
-        color: "#fff",
+        color: "#9a96ad",
         fontSize: 13,
         fontFamily: "Inter_400Regular",
         marginTop: 6,
@@ -275,7 +315,8 @@ const s = StyleSheet.create({
         backgroundColor: "#7c3aed",
         borderRadius: 14,
         paddingVertical: 16,
-        alignItems: "center"
+        alignItems: "center",
+        marginBottom: 16,
     },
     botaoCadastrarTexto: {
         color: "#fff",
@@ -293,14 +334,12 @@ const s = StyleSheet.create({
         paddingHorizontal: 14,
         paddingVertical: 14,
         marginBottom: 16,
-
     },
     chips: {
         flexDirection: "row",
         flexWrap: "wrap",
         gap: 8,
         marginBottom: 20,
-
     },
     chip: {
         paddingHorizontal: 14,
@@ -312,8 +351,7 @@ const s = StyleSheet.create({
     },
     chipAtivo: {
         backgroundColor: "#7C14F5",
-        fontSize: 13,
-        fontFamily: "Inter_400Regular",
+        borderColor: "#7C14F5",
     },
     chipTexto: {
         color: "#9C94AE",
@@ -350,7 +388,7 @@ const s = StyleSheet.create({
     },
     info: {
         padding: 12,
-        gap: 8
+        gap: 8,
     },
     badge: {
         alignSelf: "stretch",
@@ -372,23 +410,23 @@ const s = StyleSheet.create({
         fontFamily: "Inter_600SemiBold",
     },
     badgeTextoDevolvido: {
-        color: "#37794f"
+        color: "#4ade80",
     },
     nome: {
         color: "#fff",
         fontSize: 15,
-        fontFamily: "Inter_600SemiBold"
+        fontFamily: "Inter_600SemiBold",
     },
     categoriaTag: {
         color: "#7c3aed",
         fontSize: 9,
         letterSpacing: 1,
-        fontFamily: "Inter_600SemiBold"
+        fontFamily: "Inter_600SemiBold",
     },
     data: {
         color: "#9a96ad",
         fontSize: 12,
-        fontFamily: "Inter_400Regular"
+        fontFamily: "Inter_400Regular",
     },
     local: {
         color: "#9a96ad",
@@ -421,7 +459,7 @@ const s = StyleSheet.create({
     botaoDeletarTexto: {
         color: "#fff",
         fontSize: 12,
-        fontFamily: "Arial",
+        fontFamily: "Inter_600SemiBold",
     },
     botaoStatus: {
         alignItems: "center",
@@ -434,7 +472,4 @@ const s = StyleSheet.create({
         fontSize: 12,
         fontFamily: "Inter_600SemiBold",
     },
-    formulario: {
-
-    }
 });
