@@ -232,8 +232,13 @@ export default function Painel() {
                                 </Text>
 
                                 <View style={s.acoes}>
-                                    <Pressable style={s.botaoEditar}>
-                                        <Text style={s.botaoEditarTexto}></Text>
+                                    <Pressable
+                                        style={s.botaoDonos}
+                                        onPress={() => setDonosAberto(item)}
+                                    >
+                                        <Text style={s.botaoDonosTexto} numberOfLines={1}>
+                                            Donos ({(item.possiveisDonos ?? []).length})
+                                        </Text>
                                     </Pressable>
 
                                     <Pressable
@@ -243,19 +248,10 @@ export default function Painel() {
                                             confirmar("Deletar objeto", `Deseja deletar "${item.nome}"?`, () => deletar.mutate(item.id))
                                         }
                                     >
-                                        <Text style={s.botaoDeletarTexto}>Deletar</Text>
+                                        <Text style={s.botaoDeletarTexto} numberOfLines={1}>Deletar</Text>
                                     </Pressable>
 
                                 </View>
-
-                                <Pressable
-                                    style={s.botaoDonos}
-                                    onPress={() => setDonosAberto(item)}
-                                >
-                                    <Text style={s.botaoDonosTexto}>
-                                        Possíveis donos ({(item.possiveisDonos ?? []).length})
-                                    </Text>
-                                </Pressable>
 
                                 <Pressable
                                     style={s.botaoStatus}
@@ -465,8 +461,9 @@ const s = StyleSheet.create({
         fontFamily: "Inter_600SemiBold",
     },
     botaoDeletar: {
-        flex: 2300,
-        alignItems: "center",   
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
         borderRadius: 999,
         backgroundColor: "#c05151",
         paddingVertical: 11,
@@ -488,7 +485,9 @@ const s = StyleSheet.create({
         fontFamily: "Inter_600SemiBold",
     },
     botaoDonos: {
+        flex: 1,
         alignItems: "center",
+        justifyContent: "center",
         borderRadius: 999,
         backgroundColor: "#1d1432",
         borderColor: "#7c3aed",

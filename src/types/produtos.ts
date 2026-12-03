@@ -1,5 +1,10 @@
 export type StatusObjeto = "AGUARDANDO_DONO" | "DEVOLVIDO";
 
+export interface Categoria {
+    id: number;
+    nome: string;
+}
+
 export interface Solicitacao {
     id: number;
     nome: string;

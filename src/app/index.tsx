@@ -17,11 +17,7 @@ export default function Produtos() {
   const [atualizando, setAtualizando] = useState(false);
   const [enviandoSolicitacao, setEnviandoSolicitacao] = useState(false);
 
-  const { data: stats } = useQuery({
-    queryKey: ["stats"],
-    queryFn: buscaStats,
-    refetchInterval: 5 * 60 * 1000,
-  });
+  const { data: stats } = useQuery({queryKey: ["stats"],queryFn: buscaStats,refetchInterval: 5 * 60 * 1000,});
 
   const { width } = useWindowDimensions();
   const larguraCard = (width - 32 - 12) / 2;
@@ -202,9 +198,9 @@ export default function Produtos() {
             });
             setSelecionado(null);
             if (Platform.OS === "web") {
-              window.alert("Solicitação enviada! A secretaria entrará em contato.");
+              window.alert("Solicitação enviada! O responsavel entrará em contato.");
             } else {
-              Alert.alert("Solicitação enviada", "A secretaria entrará em contato.");
+              Alert.alert("Solicitação enviada", "O responsavel entrará em contato.");
             }
           } catch {
             if (Platform.OS === "web") {
